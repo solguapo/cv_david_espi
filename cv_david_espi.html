@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV – David Espí Espí</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green:     #2d6a4f;
+  --green-mid: #52b788;
+  --green-lt:  #d8f3e3;
+  --border:    #cde8d8;
+  --muted:     #6b7280;
+  --faint:     #f5f9f7;
+}
+body { font-family: 'Inter', system-ui, sans-serif; background: #fff; color: #111; padding: 3rem 1.5rem 5rem; }
+.page { max-width: 860px; margin: 0 auto; }
+
+/* ── Header ── */
+.top-bar { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 3.5rem; gap: 1.5rem; }
+.site-header { border-left: 3px solid var(--green); padding-left: 1.25rem; }
+.site-org { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); display: block; margin-bottom: 0.2rem; }
+.site-title { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.site-subtitle { font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem; }
+
+/* ── Lang switcher ── */
+.lang-switch { display: flex; gap: 6px; flex-shrink: 0; margin-top: 0.25rem; }
+.lang-btn {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; cursor: pointer; border: 1.5px solid var(--green);
+  border-radius: 20px; padding: 4px 12px; background: transparent; color: var(--green);
+  transition: background 0.15s, color 0.15s;
+}
+.lang-btn.active { background: var(--green); color: #fff; }
+.lang-btn:hover:not(.active) { background: var(--green-lt); }
+
+/* ── Contact strip ── */
+.contact-strip {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1.25rem; background: var(--faint);
+  border: 1px solid var(--border); border-radius: 6px;
+  margin-bottom: 3rem; font-size: 0.76rem; color: var(--muted);
+}
+.contact-item { display: flex; align-items: center; gap: 0.4rem; }
+.contact-item strong { color: #111; }
+
+/* ── Sections ── */
+.cv-section { margin-bottom: 3rem; }
+.section-heading {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--green);
+  padding-bottom: 0.6rem; border-bottom: 2px solid var(--green);
+  margin-bottom: 1.25rem;
+}
+
+/* ── Rows ── */
+.cv-row {
+  display: grid; grid-template-columns: 200px 1fr;
+  border-bottom: 1px solid var(--border); padding: 0.9rem 0;
+}
+.cv-row:nth-child(even) { background: var(--faint); padding-left: 0.5rem; padding-right: 0.5rem; margin: 0 -0.5rem; }
+.cv-row:last-child { border-bottom: none; }
+.row-left { font-size: 0.72rem; color: var(--muted); padding-right: 1.25rem; padding-top: 0.1rem; }
+.row-right { display: flex; flex-direction: column; gap: 0.25rem; }
+.row-title { font-size: 0.92rem; font-weight: 600; color: #111; }
+.row-sub { font-size: 0.76rem; color: var(--muted); }
+.row-body { font-size: 0.82rem; color: #333; line-height: 1.55; }
+
+/* ── Badges ── */
+.badge-group { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
+.badge {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.07em;
+  background: var(--green-lt); color: var(--green);
+  border-radius: 20px; padding: 3px 10px; white-space: nowrap;
+}
+.badge.gold { background: #fef3c7; color: #92400e; }
+
+/* ── Skills grid ── */
+.skill-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
+.skill-card {
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 0.75rem 1rem; background: var(--faint);
+}
+.skill-name { font-size: 0.82rem; font-weight: 600; color: var(--green); margin-bottom: 0.25rem; }
+.skill-detail { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+
+/* ── Skill block label ── */
+.skill-block-label {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--green-mid);
+  margin-bottom: 0.6rem; padding-bottom: 0.3rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+/* ── Footer ── */
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; color: #aaa; }
+
+/* ── Lang visibility ── */
+[data-lang] { display: none; }
+.lang-ca [data-lang="ca"] { display: contents; }
+.lang-es [data-lang="es"] { display: contents; }
+/* For block-level elements */
+.cv-row[data-lang], .cv-section[data-lang] { display: none; }
+.lang-ca .cv-row[data-lang="ca"], .lang-ca .cv-section[data-lang="ca"] { display: grid; }
+.lang-es .cv-row[data-lang="es"], .lang-es .cv-section[data-lang="es"] { display: grid; }
+/* Section headers & non-grid items */
+span[data-lang], p[data-lang], div[data-lang] { display: none; }
+.lang-ca span[data-lang="ca"], .lang-ca p[data-lang="ca"], .lang-ca div[data-lang="ca"] { display: block; }
+.lang-es span[data-lang="es"], .lang-es p[data-lang="es"], .lang-es div[data-lang="es"] { display: block; }
+/* Inline spans */
+.lang-ca .inline-ca, .lang-es .inline-es { display: inline; }
+
+/* Section-level show/hide */
+section.cv-section { display: block; }
+
+@media (max-width: 600px) {
+  .cv-row { grid-template-columns: 1fr; }
+  .row-left { margin-bottom: 0.25rem; }
+  .top-bar { flex-direction: column-reverse; align-items: flex-start; }
+}
+@media print {
+  body { padding: 1cm; }
+  .cv-row { break-inside: avoid; }
+  .lang-switch { display: none; }
+}
+</style>
+</head>
+<body class="lang-ca">
+<div class="page">
+
+<!-- ══ TOP BAR ══ -->
+<div class="top-bar">
+  <header class="site-header">
+    <span class="site-org">Currículum Vitae</span>
+    <h1 class="site-title">David Espí Espí</h1>
+
+  </header>
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="setLang('ca')">VAL</button>
+    <button class="lang-btn" onclick="setLang('es')">CAS</button>
+  </div>
+</div>
+
+<!-- ══ CONTACTE ══ -->
+<div class="contact-strip">
+  <div class="contact-item"><strong>✉</strong> d.espiespi@edu.gva.es</div>
+  <div class="contact-item"><strong>📞</strong> 666 989 790</div>
+</div>
+
+<!-- ══ TITULACIONS ══ -->
+<section class="cv-section">
+  <h2 class="section-heading">
+    <span class="lang-ca inline-ca">Titulacions</span>
+    <span class="lang-es inline-es" style="display:none">Titulaciones</span>
+  </h2>
+
+  <div class="cv-row">
+    <div class="row-left">
+      <span class="lang-ca inline-ca">FP Superior</span>
+      <span class="lang-es inline-es" style="display:none">FP Superior</span>
+    </div>
+    <div class="row-right">
+      <span class="row-title">
+        <span class="lang-ca inline-ca">Tècnic Superior en Automatització i Robòtica Industrial</span>
+        <span class="lang-es inline-es" style="display:none">Técnico Superior en Automatización y Robótica Industrial</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="row-left">FP Superior</div>
+    <div class="row-right">
+      <span class="row-title">
+        <span class="lang-ca inline-ca">Tècnic Superior en Sistemes de Regulació i Control Automàtics</span>
+        <span class="lang-es inline-es" style="display:none">Técnico Superior en Sistemas de Regulación y Control Automáticos</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="row-left">FP Superior</div>
+    <div class="row-right">
+      <span class="row-title">
+        <span class="lang-ca inline-ca">Tècnic Superior en Sistemes de Telecomunicació i Informàtics</span>
+        <span class="lang-es inline-es" style="display:none">Técnico Superior en Sistemas de Telecomunicación e Informáticos</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="row-left">
+      <span class="lang-ca inline-ca">Titulació Superior</span>
+      <span class="lang-es inline-es" style="display:none">Titulación Superior</span>
+    </div>
+    <div class="row-right">
+      <span class="row-title">
+        <span class="lang-ca inline-ca">Títol Superior de Música — Especialitat Trombó</span>
+        <span class="lang-es inline-es" style="display:none">Título Superior de Música — Especialidad Trombón</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="row-left">
+      <span class="lang-ca inline-ca">Titulació Superior</span>
+      <span class="lang-es inline-es" style="display:none">Titulación Superior</span>
+    </div>
+    <div class="row-right">
+      <span class="row-title">
+        <span class="lang-ca inline-ca">Títol Superior de Música — Especialitat Tuba</span>
+        <span class="lang-es inline-es" style="display:none">Título Superior de Música — Especialidad Tuba</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ IDIOMES ══ -->
+<section class="cv-section">
+  <h2 class="section-heading">
+    <span class="lang-ca inline-ca">Idiomes i Certificacions</span>
+    <span class="lang-es inline-es" style="display:none">Idiomas y Certificaciones</span>
+  </h2>
+
+  <div class="cv-row">
+    <div class="row-left">
+      <span class="lang-ca inline-ca">Valencià (JQCV)</span>
+      <span class="lang-es inline-es" style="display:none">Valenciano (JQCV)</span>
+    </div>
+    <div class="row-right">
+      <span class="row-title">Mitjà de Valencià</span>
+      <div class="badge-group"><span class="badge">JQCV · Nivell Mitjà</span></div>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="row-left">
+      <span class="lang-ca inline-ca">Capacitació Docent</span>
+      <span class="lang-es inline-es" style="display:none">Capacitación Docente</span>
+    </div>
+    <div class="row-right">
+      <span class="row-title">
+        <span class="lang-ca inline-ca">Capacitació de Valencià per a l'Ensenyament</span>
+        <span class="lang-es inline-es" style="display:none">Capacitació de Valencià (habilitación docente)</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="row-left">
+      <span class="lang-ca inline-ca">Competència Digital</span>
+      <span class="lang-es inline-es" style="display:none">Competencia Digital</span>
+    </div>
+    <div class="row-right">
+      <span class="row-title">
+        <span class="lang-ca inline-ca">Competència digital B2</span>
+        <span class="lang-es inline-es" style="display:none">Competencia digital B2</span>
+      </span>
+      <div class="badge-group"><span class="badge">B2</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HABILITATS TECNOLÒGIQUES ══ -->
+<section class="cv-section">
+  <h2 class="section-heading">
+    <span class="lang-ca inline-ca">Habilitats Tecnològiques</span>
+    <span class="lang-es inline-es" style="display:none">Habilidades Tecnológicas</span>
+  </h2>
+
+  <!-- Bloc 1: Eines corporatives -->
+  <div class="skill-block-label">
+    <span class="lang-ca inline-ca">Microsoft 365 — Eines corporatives</span>
+    <span class="lang-es inline-es" style="display:none">Microsoft 365 — Herramientas corporativas</span>
+  </div>
+  <div class="cv-row" style="border-bottom:none; padding-bottom: 0.5rem;">
+    <div class="row-left">Office 365 / GVA</div>
+    <div class="row-right">
+      <p class="row-body">
+        <span class="lang-ca inline-ca">
+          Utilitze de manera habitual la Suite d'Office 365 habilitada per Conselleria per a tasques administratives i tècniques.
+        </span>
+        <span class="lang-es inline-es" style="display:none">
+          Utilizo de forma habitual la Suite de Office 365 habilitada por Conselleria para tareas administrativas y técnicas.
+        </span>
+      </p>
+      <div class="badge-group" style="margin-top:0.5rem;">
+        <span class="badge">Teams</span>
+        <span class="badge">Outlook</span>
+        <span class="badge">Word</span>
+        <span class="badge">Excel</span>
+        <span class="badge">PowerPoint</span>
+        <span class="badge">OneDrive</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bloc 2: Power Platform -->
+  <div class="skill-block-label" style="margin-top: 1.75rem;">
+    <span class="lang-ca inline-ca">Microsoft 365 — Power Platform</span>
+    <span class="lang-es inline-es" style="display:none">Microsoft 365 — Power Platform</span>
+  </div>
+  <div style="margin-top: 0.75rem;">
+    <div class="skill-grid">
+      <div class="skill-card">
+        <div class="skill-name">Power Apps</div>
+        <div class="skill-detail">
+          <span class="lang-ca inline-ca">Entorn interactiu per als docents</span>
+          <span class="lang-es inline-es" style="display:none">Entorno interactivo para los docentes</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Power Automate</div>
+        <div class="skill-detail">
+          <span class="lang-ca inline-ca">Automatització de fluxos i procediments</span>
+          <span class="lang-es inline-es" style="display:none">Automatización de flujos y procedimientos</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">SharePoint</div>
+        <div class="skill-detail">
+          <span class="lang-ca inline-ca">Bases de dades i gestió documental</span>
+          <span class="lang-es inline-es" style="display:none">Bases de datos y gestión documental</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Power BI</div>
+        <div class="skill-detail">
+          <span class="lang-ca inline-ca">Visualització unificada de resultats</span>
+          <span class="lang-es inline-es" style="display:none">Visualización unificada de resultados</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Microsoft Copilot</div>
+        <div class="skill-detail">
+          <span class="lang-ca inline-ca">IA aplicada a l'entorn educatiu</span>
+          <span class="lang-es inline-es" style="display:none">IA aplicada al entorno educativo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROJECTE DESTACAT ══ -->
+<section class="cv-section">
+  <h2 class="section-heading">
+    <span class="lang-ca inline-ca">Projecte Destacat</span>
+    <span class="lang-es inline-es" style="display:none">Proyecto Destacado</span>
+  </h2>
+
+  <div class="cv-row" style="border-bottom:none;">
+    <div class="row-left">
+      <span class="lang-ca inline-ca">Control Horari Docent</span>
+      <span class="lang-es inline-es" style="display:none">Control Horario Docente</span>
+    </div>
+    <div class="row-right">
+      <span class="row-title">
+        <span class="lang-ca inline-ca">APP de control horari del professorat (ensenyaments artístics)</span>
+        <span class="lang-es inline-es" style="display:none">APP de control horario del profesorado (enseñanzas artísticas)</span>
+      </span>
+      <p class="row-body" style="margin-top:0.4rem;">
+        <span class="lang-ca inline-ca">
+          Desenvolupament complet d'una solució integrada per gestionar el control horari del professorat. Inclou un entorn interactiu per als docents (Power Apps), automatització dels procediments administratius (Power Automate), emmagatzematge de dades (SharePoint) i un panell de resultats unificat (Power BI). Cada dia s'envia automàticament un report amb les incidències del dia anterior per Teams i correu electrònic.
+        </span>
+        <span class="lang-es inline-es" style="display:none">
+          Desarrollo completo de una solución integrada para gestionar el control horario del profesorado. Incluye un entorno interactivo para los docentes (Power Apps), automatización de los procedimientos administrativos (Power Automate), almacenamiento de datos (SharePoint) y un panel de resultados unificado (Power BI). Cada día se envía automáticamente un reporte con las incidencias del día anterior por Teams y correo electrónico.
+        </span>
+      </p>
+      <div class="badge-group" style="margin-top:0.5rem;">
+        <span class="badge">Power Apps</span>
+        <span class="badge">Power Automate</span>
+        <span class="badge">SharePoint</span>
+        <span class="badge">Power BI</span>
+        <span class="badge gold">
+          <span class="lang-ca inline-ca">Entorn GVA</span>
+          <span class="lang-es inline-es" style="display:none">Entorno GVA</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PERFIL PERSONAL ══ -->
+<section class="cv-section">
+  <h2 class="section-heading">
+    <span class="lang-ca inline-ca">Perfil Personal</span>
+    <span class="lang-es inline-es" style="display:none">Perfil Personal</span>
+  </h2>
+  <div style="padding: 1rem 1.25rem; background: var(--faint); border: 1px solid var(--border); border-left: 3px solid var(--green-mid); border-radius: 4px;">
+    <p class="row-body">
+      <span class="lang-ca inline-ca">Persona versàtil i amb moltes ganes d'aprendre, amb una trajectòria que combina la formació tècnica en automatització i telecomunicacions amb la formació musical superior. Aquesta doble perspectiva tècnico-artística s'aplica al dia a dia en l'entorn dels ensenyaments artístics de la GVA.</span>
+      <span class="lang-es inline-es" style="display:none">Persona versátil y con muchas ganas de aprender, con una trayectoria que combina la formación técnica en automatización y telecomunicaciones con la formación musical superior. Esta doble perspectiva técnico-artística se aplica en el día a día del entorno de las enseñanzas artísticas de la GVA.</span>
+    </p>
+  </div>
+</section>
+
+<footer>David Espí Espí · d.espiespi@edu.gva.es</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  const body = document.body;
+  body.classList.remove('lang-ca', 'lang-es');
+  body.classList.add('lang-' + lang);
+
+  // inline spans for elements not handled by CSS class display:contents
+  document.querySelectorAll('.inline-ca, .inline-es').forEach(el => {
+    el.style.display = 'none';
+  });
+  document.querySelectorAll('.inline-' + lang).forEach(el => {
+    el.style.display = 'inline';
+  });
+
+  // buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+  const btnMap = { ca: 'VAL', es: 'CAS' };
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    if (btn.textContent === btnMap[lang]) btn.classList.add('active');
+  });
+}
+// init
+setLang('ca');
+</script>
+</body>
+</html>
